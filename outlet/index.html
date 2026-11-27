@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src https://overpass-api.de https://overpass.kumi.systems; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d6b58">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Outlet GPS">
+<title>Outlet GPS</title>
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map" aria-label="Map of Seattle Premium Outlets with your live location"></div>
+
+<div class="topbar">
+  <button id="gpsBtn" class="pill" type="button"><span class="gdot" id="gdot"></span><span id="gpsTxt">Turn on GPS</span></button>
+  <button id="meBtn" class="round" type="button" aria-label="Center the map on me" title="Center on me">◎</button>
+</div>
+
+<section class="sheet" id="sheet">
+  <div class="grab" aria-hidden="true"></div>
+  <div id="detail" hidden></div>
+  <div id="browse">
+    <button id="nextBtn" class="btn pri" type="button">Finding the next stop…</button>
+    <input id="q" class="search" type="search" placeholder="Search any store" autocomplete="off" enterkeyhint="search" aria-label="Search stores">
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter stores"></div>
+    <p class="count" id="count"></p>
+    <ul class="list" id="list"></ul>
+    <div class="foot">
+      <button class="link" id="rulesBtn" type="button">Tag rules</button>
+      <button class="link" id="infoBtn" type="button">How this works</button>
+    </div>
+  </div>
+</section>
+
+<div class="veil" id="veil" hidden><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+
+<script src="leaflet.js"></script>
+<script src="stores.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
